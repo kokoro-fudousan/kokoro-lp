@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>sheet</title>
+<style>body{margin:0;background:#fff;color:#313131;font-family:"Noto Sans JP",sans-serif;font-weight:700}
+h1{font-size:34px;margin:14px 20px 10px;border-left:10px solid #5B5445;padding-left:14px}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 20px}
+.c{position:relative}.c img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:6px}
+.c b{position:absolute;left:10px;top:10px;background:#b5493a;color:#fff;padding:4px 18px;border-radius:5px;font-size:34px}</style></head>
+<body><div id="a"></div><script>
+const R={"2":["② Service「土地の売買仲介」","1597026405082-eda9beae7513,1499310392581-322cec0355a6,1591820042831-bb394846d15c,1598177190424-b2f4c9e92ee4,1627539078201-57f59bffd711,1603697237145-4a77a9ce810f,1515259387710-51e175f9ec6d,1525858628969-2c3e8d8e1b42"],
+"5":["⑤ LP「離婚にともなう不動産売却」","1631679706909-1844bbd07221,1632829882891-5047ccc421bc,1560448204-e02f11c3d0e2,1633505899118-4ca6bd143043,1554995207-c18c203602cb,1628744876497-eb30460be9f6,1600210492493-0946911123ea,1616486338812-3dadae4b4ace"],
+"6":["⑥ LP「転勤に伴う不動産の売却」","1563493458778-668545ff894a,1606113317042-0cecb0bd1d16,1771031517661-d8e23b1a9e34,1551022029-db03b649e34b,1768396748025-b08ede3d4ea4,1781031988721-3a87bca0b74c,1582761371214-adb476f8aa51,1790117101228-d61d22bae7bd"],
+"9":["⑨ コンセプト（左の写真）","1768200498972-fd56353d73fc,1631645033513-15144f920557,1613544723301-176686aa9f09,1644489263565-17fd5cb23cca,1597076593431-0fba435c0510,1641384687356-02f2cdd30ed5,1610286986642-057ece0c3656,1646240531468-2c263f1b19e0"],
+"11":["⑪ コンセプト（右の写真）","1483366774565-c783b9f70e2c,1576831356777-59f382e176b4,1500004621732-74cd4ad4d53e,1708184292492-775595195ff7,1518005076933-9ef6bec005cb,1459767129954-1b1c1f9b9ace,1530054221884-f6a6f5e699dc,1560407810-60a8ffaef9cc"]};
+const k=(location.search.match(/s=(\d+)/)||[0,"2"])[1],r=R[k];
+document.getElementById('a').innerHTML='<h1>'+r[0]+'</h1><div class="g">'+r[1].split(',').map((id,i)=>'<div class="c"><img src="https://images.unsplash.com/photo-'+id+'?w=900&q=75&fit=crop&h=560"><b>'+String.fromCharCode(65+i)+'</b></div>').join('')+'</div>';
+</script></body></html>
