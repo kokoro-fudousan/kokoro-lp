@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="../img/24358583dd80.png">
+<link rel="apple-touch-icon" href="../img/24358583dd80.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+
+
+
+<meta name="format-detection" content="telephone=no">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--img-m:url(../img/1bcce1331fb7.webp);--img-h:url(../img/a3582cf15500.webp);--img-p:url(../img/a214dd7c0b38.webp);--img-s:url(../img/496d77609f3e.webp)}
+  :root{
+    --ink:#313131; --sub:#444; --line:#e3e1dc; --bg:#fafafa; --paper:#fff;
+    --dark:#313131; --dark2:#3d3d3d; --brown:#5B5445; --beige:#f3f1ec; --accent:#b5493a; --line-green:#06c755;
+    --en:"Cormorant Garamond","Times New Roman",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  .nb{display:inline-block}
+  br.pc{display:inline}
+  @media (max-width:640px){br.pc{display:none}}
+  body{word-break:auto-phrase;line-break:strict;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;letter-spacing:.03em;font-weight:500;font-size:16px}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .sample-bar{background:#f3f1ec;color:#5B5445;font-size:13.5px;text-align:center;padding:6px}
+  .en{font-family:var(--en);letter-spacing:.12em;font-weight:600}
+
+  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+  .logo{display:flex;align-items:center;text-decoration:none}
+  .logo img{height:40px;width:auto}
+  .gnav{display:flex;gap:22px;align-items:center;font-size:14.5px}
+  .gnav a,.gnav label{text-decoration:none}
+  .gnav a.on,.gnav label.on{border-bottom:1px solid var(--ink)}
+  .hd-badge{border:1px solid var(--accent);color:var(--accent);font-weight:700;font-size:13.5px;padding:5px 12px;white-space:nowrap}
+  @media (max-width:760px){.gnav .pcnav{display:none}.logo img{height:32px}}
+  .gnav a.hplink{font-size:13px;border:1px solid #5B5445;color:#5B5445;padding:5px 10px;white-space:nowrap}
+  @media (max-width:760px){.gnav{gap:8px}.gnav a.hplink{font-size:11.5px;padding:4px 7px}.hd-badge{font-size:11.5px}}
+
+  /* hero (top) */
+  .hero{position:relative;display:grid;grid-template-columns:1fr 1fr;height:min(62vh,520px);min-height:380px;overflow:hidden;background:#222}
+  .hero .ph{background:center/cover no-repeat}
+  .hero::after{content:"";position:absolute;inset:0;background:rgba(30,30,30,.38)}
+  .hero .copy{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:0 20px}
+  .hero .copy .en{font-size:clamp(26px,5vw,48px);line-height:1.15}
+  .hero .copy h1{font-size:clamp(17px,2.6vw,24px);font-weight:700;margin-top:14px;letter-spacing:.08em}
+  .hero .copy h1 em{font-style:normal;font-weight:700;border-bottom:1px solid #fff;padding-bottom:2px}
+  /* page hero */
+  .phero{position:relative;height:300px;background:#222 center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+  .phero::before{content:"";position:absolute;inset:0;background:rgba(30,30,30,.45)}
+  .phero>*{position:relative}
+  .phero .en{display:block;font-size:clamp(30px,6vw,52px);line-height:1.1}
+  .phero h1{font-size:17.5px;font-weight:700;margin-top:8px;letter-spacing:.15em}
+  @media (max-width:640px){.phero{height:220px}}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;padding:14px 26px;font-size:15.5px;letter-spacing:.08em}
+  .btn-line{background:var(--line-green);color:#fff}
+  .btn-outline{border:1px solid var(--ink);color:var(--ink);background:transparent}
+  .btn-outline-w{border:1px solid #fff;color:#fff}
+
+  /* intro + half */
+  .intro{padding:64px 0 56px;background:#fff}
+  .intro .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+  .ttl .en{display:block;font-size:15.5px;color:var(--brown)}
+  .ttl h2{font-size:clamp(21px,3vw,28px);font-weight:700;line-height:1.6;margin-top:4px}
+  .intro p{font-size:15.5px;color:var(--sub);margin-top:16px}
+  .intro .btns{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+  .half{border:1px solid var(--line);background:var(--bg);padding:30px 26px 22px;text-align:center;position:relative}
+  .half .ribbon{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;font-size:13.5px;padding:3px 16px;white-space:nowrap;letter-spacing:.1em}
+  .half .t1{font-size:16.5px;font-weight:700;color:var(--brown)}
+  .half .t2{font-size:clamp(44px,7vw,64px);font-weight:700;color:var(--accent);line-height:1.15;letter-spacing:.02em}
+  .half .t2 small{font-size:.42em;color:var(--ink);font-weight:700}
+  .half .t3{font-size:14.5px;color:var(--sub);margin-top:4px}
+  .half .ex{margin-top:14px;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px;font-size:14.5px}
+  .half .ex b{color:var(--accent)}
+  .half .note{font-size:12px;color:var(--sub);margin-top:10px;text-align:left}
+
+  .why{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+  .why div{padding:22px 24px}
+  .why div+div{border-left:1px solid var(--line)}
+  .why b{display:block;font-weight:700;font-size:16.5px;margin-bottom:4px}
+  .why span{font-size:14.5px;color:var(--sub)}
+
+  section.list{padding:60px 0;scroll-margin-top:64px}
+  .sec-ttl{text-align:center;margin-bottom:30px}
+  .sec-ttl .en{display:block;font-size:clamp(26px,4vw,36px);line-height:1.2}
+  .sec-ttl h2{font-size:15.5px;font-weight:700;color:var(--sub);margin-top:4px;letter-spacing:.12em}
+  .sec-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .sec-head .upd{font-size:13.5px;color:var(--sub)}
+  .crumb{font-size:13.5px;color:var(--sub);padding:12px 0;border-bottom:1px solid var(--line);background:#fff}
+  .crumb a,.crumb label{text-decoration:none;border-bottom:1px solid #bbb}
+  .chooser{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#fff}
+  .choose{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px;min-height:320px;padding:30px;text-decoration:none;color:#fff;overflow:hidden}
+  .choose .bgimg{position:absolute;inset:0;background:#333 center/cover no-repeat;transition:transform .6s}
+  .choose::before{content:"";position:absolute;inset:0;background:rgba(30,30,30,.42);z-index:1;transition:background .3s}
+  .choose>*:not(.bgimg){position:relative;z-index:2}
+  .choose:hover .bgimg{transform:scale(1.05)}
+  .choose:hover::before{background:rgba(30,30,30,.3)}
+  .choose .lbl{font-family:var(--en);font-size:clamp(28px,4vw,40px);letter-spacing:.14em;line-height:1.1}
+  .choose b{font-size:17.5px;font-weight:700;letter-spacing:.1em}
+  .choose em{font-style:normal;font-size:13.5px;opacity:.9}
+  .choose .go{margin-top:14px;font-size:14.5px;border:1px solid #fff;padding:9px 26px;letter-spacing:.12em}
+  .pagetabs{display:flex;gap:0;margin-bottom:22px;border:1px solid var(--ink);width:max-content;max-width:100%;flex-wrap:wrap}
+  @media (max-width:760px){.pagetabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.pagetabs a,.pagetabs label{padding:10px 8px;text-align:center;letter-spacing:.04em}}
+  .pagetabs a,.pagetabs label{padding:9px 22px;font-size:14.5px;text-decoration:none;letter-spacing:.1em}
+  .pagetabs a.on,.pagetabs label.on{background:var(--ink);color:#fff}
+  .empty{background:#fff;border:1px solid var(--line);padding:34px 24px;color:var(--sub);font-size:15.5px;grid-column:1/-1;text-align:center}
+  @media (max-width:640px){.chooser{grid-template-columns:1fr}.choose{min-height:220px}.why{grid-template-columns:1fr}.why div+div{border-left:0;border-top:1px solid var(--line)}}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+
+  /* 同じ名前・同じ価格のまとめカード */
+  .grp>.gr{position:absolute;opacity:0;pointer-events:none}
+  .grp .gh{padding:14px 16px 6px;background:#fff8ec;border-bottom:1px solid var(--line)}
+  .grp .gh b{display:block;font-size:17px;font-weight:900;color:var(--ink)}
+  .grp .gh span{display:block;font-size:13px;color:#444;margin-top:4px;line-height:1.6}
+  .grp .gt{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 12px;background:#fff8ec}
+  .grp .gt label{cursor:pointer;min-height:44px;padding:6px 14px;border:2px solid var(--line);background:#fff;font-weight:900;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+  .grp .gt label small{font-size:11px;font-weight:500;color:#666}
+  .grp .gp{display:none}
+  .grp>.gr:nth-of-type(1):checked~.gp0{display:block}
+  .grp>.gr:nth-of-type(1):checked~.gt label:nth-child(1){border-color:var(--accent);background:var(--accent);color:#fff}
+  .grp>.gr:nth-of-type(1):checked~.gt label:nth-child(1) small{color:#fff}
+  .grp>.gr:nth-of-type(1):focus-visible~.gt label:nth-child(1){outline:3px solid #06c755}
+  .grp>.gr:nth-of-type(2):checked~.gp1{display:block}
+  .grp>.gr:nth-of-type(2):checked~.gt label:nth-child(2){border-color:var(--accent);background:var(--accent);color:#fff}
+  .grp>.gr:nth-of-type(2):checked~.gt label:nth-child(2) small{color:#fff}
+  .grp>.gr:nth-of-type(2):focus-visible~.gt label:nth-child(2){outline:3px solid #06c755}
+  .grp>.gr:nth-of-type(3):checked~.gp2{display:block}
+  .grp>.gr:nth-of-type(3):checked~.gt label:nth-child(3){border-color:var(--accent);background:var(--accent);color:#fff}
+  .grp>.gr:nth-of-type(3):checked~.gt label:nth-child(3) small{color:#fff}
+  .grp>.gr:nth-of-type(3):focus-visible~.gt label:nth-child(3){outline:3px solid #06c755}
+  .grp>.gr:nth-of-type(4):checked~.gp3{display:block}
+  .grp>.gr:nth-of-type(4):checked~.gt label:nth-child(4){border-color:var(--accent);background:var(--accent);color:#fff}
+  .grp>.gr:nth-of-type(4):checked~.gt label:nth-child(4) small{color:#fff}
+  .grp>.gr:nth-of-type(4):focus-visible~.gt label:nth-child(4){outline:3px solid #06c755}
+  .grp>.gr:nth-of-type(5):checked~.gp4{display:block}
+  .grp>.gr:nth-of-type(5):checked~.gt label:nth-child(5){border-color:var(--accent);background:var(--accent);color:#fff}
+  .grp>.gr:nth-of-type(5):checked~.gt label:nth-child(5) small{color:#fff}
+  .grp>.gr:nth-of-type(5):focus-visible~.gt label:nth-child(5){outline:3px solid #06c755}
+  .grp>.gr:nth-of-type(6):checked~.gp5{display:block}
+  .grp>.gr:nth-of-type(6):checked~.gt label:nth-child(6){border-color:var(--accent);background:var(--accent);color:#fff}
+  .grp>.gr:nth-of-type(6):checked~.gt label:nth-child(6) small{color:#fff}
+  .grp>.gr:nth-of-type(6):focus-visible~.gt label:nth-child(6){outline:3px solid #06c755}
+  .grp>.gr:nth-of-type(7):checked~.gp6{display:block}
+  .grp>.gr:nth-of-type(7):checked~.gt label:nth-child(7){border-color:var(--accent);background:var(--accent);color:#fff}
+  .grp>.gr:nth-of-type(7):checked~.gt label:nth-child(7) small{color:#fff}
+  .grp>.gr:nth-of-type(7):focus-visible~.gt label:nth-child(7){outline:3px solid #06c755}
+  .grp>.gr:nth-of-type(8):checked~.gp7{display:block}
+  .grp>.gr:nth-of-type(8):checked~.gt label:nth-child(8){border-color:var(--accent);background:var(--accent);color:#fff}
+  .grp>.gr:nth-of-type(8):checked~.gt label:nth-child(8) small{color:#fff}
+  .grp>.gr:nth-of-type(8):focus-visible~.gt label:nth-child(8){outline:3px solid #06c755}
+  .grp>.gr:nth-of-type(9):checked~.gp8{display:block}
+  .grp>.gr:nth-of-type(9):checked~.gt label:nth-child(9){border-color:var(--accent);background:var(--accent);color:#fff}
+  .grp>.gr:nth-of-type(9):checked~.gt label:nth-child(9) small{color:#fff}
+  .grp>.gr:nth-of-type(9):focus-visible~.gt label:nth-child(9){outline:3px solid #06c755}
+  .grp>.gr:nth-of-type(10):checked~.gp9{display:block}
+  .grp>.gr:nth-of-type(10):checked~.gt label:nth-child(10){border-color:var(--accent);background:var(--accent);color:#fff}
+  .grp>.gr:nth-of-type(10):checked~.gt label:nth-child(10) small{color:#fff}
+  .grp>.gr:nth-of-type(10):focus-visible~.gt label:nth-child(10){outline:3px solid #06c755}
+  .grp>.gr:nth-of-type(11):checked~.gp10{display:block}
+  .grp>.gr:nth-of-type(11):checked~.gt label:nth-child(11){border-color:var(--accent);background:var(--accent);color:#fff}
+  .grp>.gr:nth-of-type(11):checked~.gt label:nth-child(11) small{color:#fff}
+  .grp>.gr:nth-of-type(11):focus-visible~.gt label:nth-child(11){outline:3px solid #06c755}
+  .grp>.gr:nth-of-type(12):checked~.gp11{display:block}
+  .grp>.gr:nth-of-type(12):checked~.gt label:nth-child(12){border-color:var(--accent);background:var(--accent);color:#fff}
+  .grp>.gr:nth-of-type(12):checked~.gt label:nth-child(12) small{color:#fff}
+  .grp>.gr:nth-of-type(12):focus-visible~.gt label:nth-child(12){outline:3px solid #06c755}
+  .grp>.gr:nth-of-type(13):checked~.gp12{display:block}
+  .grp>.gr:nth-of-type(13):checked~.gt label:nth-child(13){border-color:var(--accent);background:var(--accent);color:#fff}
+  .grp>.gr:nth-of-type(13):checked~.gt label:nth-child(13) small{color:#fff}
+  .grp>.gr:nth-of-type(13):focus-visible~.gt label:nth-child(13){outline:3px solid #06c755}
+  .grp>.gr:nth-of-type(14):checked~.gp13{display:block}
+  .grp>.gr:nth-of-type(14):checked~.gt label:nth-child(14){border-color:var(--accent);background:var(--accent);color:#fff}
+  .grp>.gr:nth-of-type(14):checked~.gt label:nth-child(14) small{color:#fff}
+  .grp>.gr:nth-of-type(14):focus-visible~.gt label:nth-child(14){outline:3px solid #06c755}
+  .grp>.gr:nth-of-type(15):checked~.gp14{display:block}
+  .grp>.gr:nth-of-type(15):checked~.gt label:nth-child(15){border-color:var(--accent);background:var(--accent);color:#fff}
+  .grp>.gr:nth-of-type(15):checked~.gt label:nth-child(15) small{color:#fff}
+  .grp>.gr:nth-of-type(15):focus-visible~.gt label:nth-child(15){outline:3px solid #06c755}
+  .grp>.gr:nth-of-type(16):checked~.gp15{display:block}
+  .grp>.gr:nth-of-type(16):checked~.gt label:nth-child(16){border-color:var(--accent);background:var(--accent);color:#fff}
+  .grp>.gr:nth-of-type(16):checked~.gt label:nth-child(16) small{color:#fff}
+  .grp>.gr:nth-of-type(16):focus-visible~.gt label:nth-child(16){outline:3px solid #06c755}
+  .grp>.gr:nth-of-type(17):checked~.gp16{display:block}
+  .grp>.gr:nth-of-type(17):checked~.gt label:nth-child(17){border-color:var(--accent);background:var(--accent);color:#fff}
+  .grp>.gr:nth-of-type(17):checked~.gt label:nth-child(17) small{color:#fff}
+  .grp>.gr:nth-of-type(17):focus-visible~.gt label:nth-child(17){outline:3px solid #06c755}
+  .grp>.gr:nth-of-type(18):checked~.gp17{display:block}
+  .grp>.gr:nth-of-type(18):checked~.gt label:nth-child(18){border-color:var(--accent);background:var(--accent);color:#fff}
+  .grp>.gr:nth-of-type(18):checked~.gt label:nth-child(18) small{color:#fff}
+  .grp>.gr:nth-of-type(18):focus-visible~.gt label:nth-child(18){outline:3px solid #06c755}
+  .grp>.gr:nth-of-type(19):checked~.gp18{display:block}
+  .grp>.gr:nth-of-type(19):checked~.gt label:nth-child(19){border-color:var(--accent);background:var(--accent);color:#fff}
+  .grp>.gr:nth-of-type(19):checked~.gt label:nth-child(19) small{color:#fff}
+  .grp>.gr:nth-of-type(19):focus-visible~.gt label:nth-child(19){outline:3px solid #06c755}
+  .grp>.gr:nth-of-type(20):checked~.gp19{display:block}
+  .grp>.gr:nth-of-type(20):checked~.gt label:nth-child(20){border-color:var(--accent);background:var(--accent);color:#fff}
+  .grp>.gr:nth-of-type(20):checked~.gt label:nth-child(20) small{color:#fff}
+  .grp>.gr:nth-of-type(20):focus-visible~.gt label:nth-child(20){outline:3px solid #06c755}
+  /* 検索窓（JSが動く画面だけ表示。動かない画面では全件をそのまま表示） */
+  .finder{display:none;background:var(--beige);border:1px solid var(--line);padding:16px;margin:0 0 22px}
+  .js .finder{display:block}
+  .finder .f-ttl{font-weight:900;font-size:17px;margin-bottom:10px}
+  .finder label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#444}
+  .finder input[type=search],.finder select{font:inherit;font-size:16px;font-weight:500;color:var(--ink);background:#fff;border:1px solid #bbb;min-height:44px;padding:8px 10px;width:100%;border-radius:0}
+  .finder input[type=search]:focus,.finder select:focus{outline:3px solid var(--accent);outline-offset:0}
+  .finder .f-q{margin-bottom:10px}
+  .finder .f-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .finder .f-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
+  .finder .f-chk{flex-direction:row;align-items:center;gap:8px;font-size:15px;min-height:44px;cursor:pointer}
+  .finder .f-chk input{width:22px;height:22px;accent-color:var(--accent)}
+  .finder .f-n{margin:0 0 0 auto;font-size:15px;font-weight:700}
+  .finder .f-n b{font-size:26px;color:var(--accent);margin-right:2px}
+  .finder .f-reset{font:inherit;font-size:14px;min-height:44px;padding:6px 16px;background:#fff;border:1px solid var(--ink);cursor:pointer}
+  .f-none{display:none;text-align:center;padding:28px 12px;border:1px dashed #bbb;margin-bottom:22px;font-weight:700}
+  .f-none.on{display:block}
+  .card.f-hide{display:none}
+  @media(max-width:900px){.finder .f-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:600px){.finder .f-grid{grid-template-columns:1fr 1fr}.finder .f-grid label:first-child{grid-column:1/-1}.finder .f-n{margin-left:0}}
+  .card{background:#fff;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+  .gallery{position:relative;aspect-ratio:4/3;background:#e6e4df;overflow:hidden}
+  .gallery img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0;transition:opacity .3s}
+  .gallery img.show{opacity:1}
+  .gallery .nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(49,49,49,.55);color:#fff;border:0;width:34px;height:34px;cursor:pointer;font-size:17.5px}
+  .gallery .prev{left:0}.gallery .next{right:0}
+  .gallery .count{position:absolute;right:10px;bottom:10px;background:rgba(49,49,49,.7);color:#fff;font-size:12.5px;padding:2px 8px}
+  .gallery .type{position:absolute;left:0;top:12px;background:var(--dark);color:#fff;font-size:12.5px;padding:3px 12px;letter-spacing:.08em}
+  .gallery .newbadge{position:absolute;left:0;top:40px;background:#fff;color:var(--accent);font-size:12.5px;font-weight:700;padding:3px 10px;letter-spacing:.06em;border:1px solid var(--accent);border-left:0}
+  .gallery .halfbadge{position:absolute;right:0;top:12px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;padding:4px 12px}
+
+  .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:11px;flex:1}
+  .name{font-size:17.5px;font-weight:700;line-height:1.6}
+  .loc{font-size:13.5px;color:var(--sub);margin-top:-8px}
+  .price b{font-size:28px;font-weight:700;letter-spacing:.01em}
+  .price b small{font-size:15.5px;font-weight:700}
+  .fee{border-top:1px solid var(--accent);border-bottom:1px solid var(--accent);padding:9px 2px;background:#fcf7f5}
+  .fee .row{display:flex;justify-content:space-between;font-size:14px}
+  .fee .row s{color:var(--sub)}
+  .fee .row.big{font-size:15.5px;font-weight:700;color:var(--accent);margin-top:2px}
+  .fee .sm{font-size:12px;color:var(--sub);margin-top:2px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chips span{font-size:12.5px;border:1px solid var(--line);padding:2px 8px;color:var(--brown)}
+  .madori{display:flex;gap:12px;align-items:center;background:var(--bg);padding:10px}
+  .madori img{width:104px;height:84px;object-fit:contain;background:#fff;cursor:zoom-in;border:1px solid var(--line)}
+  .madori p{font-size:13.5px;color:var(--sub)}
+  details.spec summary{cursor:pointer;font-size:14.5px;color:var(--brown);list-style:none;border-bottom:1px solid var(--line);padding-bottom:6px}
+  details.spec summary::before{content:"＋ ";}
+  details.spec[open] summary::before{content:"－ ";}
+  table.spec{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+  table.spec th{width:96px;text-align:left;color:var(--sub);font-weight:500;padding:6px 0;vertical-align:top;border-bottom:1px solid #eee}
+  table.spec td{padding:6px 0;border-bottom:1px solid #eee}
+  .meta{font-size:12.5px;color:var(--sub)}
+  .card-cta{margin-top:auto;display:flex;gap:8px}
+  .card-cta a{flex:1;text-align:center;text-decoration:none;font-weight:700;font-size:14.5px;padding:12px;letter-spacing:.06em}
+  .card-cta .c-line{background:var(--line-green);color:#fff}
+  .card-cta .c-tel{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+
+  .how{background:#fff;padding:64px 0;border-top:1px solid var(--line)}
+  .faq{margin-top:44px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line);padding:16px 4px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15.5px;list-style:none;display:flex;gap:10px}
+  .faq summary::before{content:"Q";font-family:var(--en);font-size:18px;color:var(--brown);line-height:1.3}
+  .faq p{font-size:14.5px;color:var(--sub);margin-top:8px;padding-left:22px}
+
+  .cta-band{background:var(--dark);color:#fff;text-align:center;padding:60px 20px}
+  .cta-band .en{display:block;font-size:clamp(26px,4vw,36px)}
+  .cta-band h2{font-size:17px;font-weight:700;margin:6px 0 10px;letter-spacing:.08em}
+  .cta-band p{font-size:14.5px;opacity:.85;margin-bottom:24px}
+
+  footer{background:var(--dark2);color:#cfcfcf;font-size:13.5px;padding:40px 0 90px}
+  footer .co img{height:64px;width:auto;margin-bottom:14px}
+  footer .fnav{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0;font-size:13.5px}
+  footer .fnav a,footer .fnav label{text-decoration:none;color:#fff}
+  footer .note{margin-top:16px;border-top:1px solid #555;padding-top:14px;line-height:1.9;color:#aaa}
+
+  .float-bar{position:fixed;left:0;right:0;bottom:0;display:flex;z-index:20;box-shadow:0 -2px 10px rgba(0,0,0,.12)}
+  .float-bar a{flex:1;white-space:nowrap;text-align:center;text-decoration:none;font-weight:700;font-size:15.5px;padding:13px;letter-spacing:.06em}
+  .float-bar .fl{background:var(--line-green);color:#fff}
+  .float-bar .ft{background:var(--dark);color:#fff}
+  @media (min-width:900px){.float-bar{left:auto;right:20px;bottom:20px;min-width:220px;box-shadow:0 4px 14px rgba(0,0,0,.2)}.float-bar a{padding:13px 22px}}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .modal.on{display:flex}
+  .modal img{max-height:90vh;background:#fff}
+
+  .internal{background:#fffbe9;border-top:3px dashed #e3b341;padding:32px 0}
+  .internal h3{font-size:17.5px;margin-bottom:6px;color:#7a5200}
+  .internal p,.internal li{font-size:14.5px;color:#5d4a1c}
+  .internal ol{margin:10px 0 0 20px}
+  .internal .tbl{overflow-x:auto;margin-top:12px}
+  .internal table{border-collapse:collapse;font-size:13.5px;background:#fff;min-width:900px;width:100%}
+  .internal th,.internal td{border:1px solid #ecd9a6;padding:6px 8px;text-align:left;white-space:nowrap}
+  .internal th{background:#fdf1c7}
+
+  @media (max-width:900px){
+    .intro .grid{grid-template-columns:1fr;gap:36px}
+    .grid3{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    .hero{grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:440px}
+    .grid3{grid-template-columns:1fr}
+  }
+  /* ページ切り替え（1ファイル確認用。JSなしで動く） */
+  .pg{display:none}
+  .pg:target,.pg:has(:target){display:block}
+  body:has(.pg:target) .pg-default,body:has(.pg :target) .pg-default{display:none}
+  .multi .pg{display:block}
+  body:has(.pg:target) #contact,body:has(.pg :target) #contact,
+  body:has(.pg:target) .internal,body:has(.pg :target) .internal,
+  body:has(.pg:target) .float-bar.g,body:has(.pg :target) .float-bar.g{display:none}
+  [id]{scroll-margin-top:70px}
+  /* 写真：横スワイプ（JSなしでも見られる） */
+  .gallery .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none}
+  .gallery .strip::-webkit-scrollbar{display:none}
+  .gallery .strip img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;position:static;opacity:1}
+  .gallery .nav{display:none}
+  .js .gallery .nav{display:block}
+  /* 間取り図：タップで拡大 */
+  details.madori{background:var(--bg);padding:10px}
+  details.madori summary{list-style:none;display:flex;gap:12px;align-items:center;cursor:zoom-in}
+  details.madori summary::-webkit-details-marker{display:none}
+  details.madori summary img{aspect-ratio:auto;width:104px;height:84px;object-fit:contain;background:#fff;border:1px solid var(--line);transition:all .2s}
+  details.madori summary p{font-size:13.5px;color:var(--sub)}
+  details.madori[open] summary{flex-direction:column;align-items:stretch;cursor:zoom-out}
+  details.madori[open] summary img{width:100%;height:auto;max-height:none}
+  /* 購入までの流れ */
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
+  .step{position:relative;background:#fff;border:1px solid var(--line);border-top:4px solid var(--accent);padding:26px 18px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .step .no{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;border-radius:999px;padding:4px 16px 4px;font-family:var(--en);font-size:14px;letter-spacing:.12em;font-weight:700;white-space:nowrap;box-shadow:0 3px 8px rgba(181,73,58,.3)}
+  .step .no b{font-size:22px;margin-left:6px;font-family:var(--en)}
+  .step .ic{width:52px;height:52px;border-radius:50%;background:#fcf1ee;color:var(--accent);display:flex;align-items:center;justify-content:center;margin-top:8px}
+  .step .ic svg{width:28px;height:28px}
+  .step .st{font-size:18px;font-weight:700;line-height:1.5}
+  .step .sd{font-size:14.5px;color:var(--sub)}
+  .step:not(:last-child)::after{content:"";position:absolute;right:-22px;top:50%;width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:12px solid var(--accent);transform:translateY(-50%)}
+  @media (max-width:900px){
+    .steps{grid-template-columns:1fr;gap:44px;max-width:520px;margin:40px auto 0}
+    .step{flex-direction:row;flex-wrap:wrap;text-align:left;padding:38px 18px 18px;column-gap:14px}
+    .step .ic{margin-top:0;flex:0 0 52px}
+    .step .st{flex:1;font-size:19px}
+    .step .sd{flex-basis:100%}
+    .step .no{left:18px;transform:none}
+    .step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-32px;transform:translateX(-50%);border-left:12px solid transparent;border-right:12px solid transparent;border-top:14px solid var(--accent);border-bottom:0}
+  }
+  .how .sec-ttl+.steps{margin-top:40px}
+  /* 仲介手数料のアピール */
+  .fee{border:2px solid var(--accent);background:#fff7f4;padding:12px 12px 10px;border-radius:4px}
+  .fee .save{background:var(--accent);color:#fff;text-align:center;margin:-12px -12px 10px;padding:10px 8px 8px;line-height:1.3}
+  .fee .save .l1{display:block;font-size:13.5px;font-weight:700;letter-spacing:.06em}
+  .fee .save b{font-size:32px;font-weight:900;letter-spacing:.01em}
+  .fee .save .l2{font-size:18px;font-weight:900;margin-left:2px}
+  .fee .save b{white-space:nowrap}.fee .save .l2{display:inline-block;white-space:nowrap}
+  .fee .row{display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px}
+  .fee .row s{color:var(--sub);font-size:15.5px}
+  .fee .row.big{font-size:17px;font-weight:900;color:var(--accent);margin-top:4px}
+  .fee .sm{font-size:12px;color:var(--sub);margin-top:6px}
+  .half .burst{margin-top:12px;background:var(--accent);color:#fff;padding:12px 10px;font-weight:700;font-size:16px;line-height:1.5;position:relative}
+  .half .burst em{font-style:normal;font-size:34px;font-weight:900;color:#fff36b;letter-spacing:.01em}
+  .half .burst::after{content:"";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);border-left:10px solid transparent;border-right:10px solid transparent;border-top:10px solid var(--accent)}
+  .btn-big{font-size:17px;padding:18px 34px}
+  .petrule{background:#f6f3ec;border-left:3px solid var(--brown);padding:8px 10px;font-size:13.5px;line-height:1.6}
+  .petrule small{font-size:12px;color:var(--sub)}
+  .phero-pet,.phero-shueki{position:relative}
+  .phero-pet::after,.phero-shueki::after{content:"※写真はイメージです";position:absolute;right:10px;bottom:6px;font-size:12px;color:#fff;opacity:.9;text-shadow:0 0 4px rgba(0,0,0,.6)}
+  .phero-pet{background-position:center 22%}
+  .phero-shueki{background-position:center 45%}
+  .choose .bgimg{background-position:center 30%}
+</style>
+<title>江東区東雲1丁目のWコンフォートタワーズイースト 2LDK 9,990万円｜こころ不動産</title>
+<meta name="description" content="東京都江東区東雲1丁目のWコンフォートタワーズイースト（9,990万円）。間取り2LDK、専有面積78.10㎡、築年月2004年10月。有楽町線「辰巳」駅 徒歩8分／りんかい線「東雲」駅 徒歩11分／有楽町線「豊洲」駅 徒歩18分。写真6枚と間取り図・物件概要を掲載しています。お問い合わせは公式LINEで。">
+<link rel="canonical" href="https://kokoro-fudousan.github.io/kokoro-lp/p/S-0258.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="江東区東雲1丁目のWコンフォートタワーズイースト 2LDK 9,990万円｜こころ不動産">
+<meta property="og:description" content="東京都江東区東雲1丁目のWコンフォートタワーズイースト（9,990万円）。間取り2LDK、専有面積78.10㎡、築年月2004年10月。有楽町線「辰巳」駅 徒歩8分／りんかい線「東雲」駅 徒歩11分／有楽町線「豊洲」駅 徒歩18分。写真6枚と間取り図・物件概要を掲載しています。お問い合わせは公式LINEで。">
+<meta property="og:url" content="https://kokoro-fudousan.github.io/kokoro-lp/p/S-0258.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "RealEstateListing", "name": "Wコンフォートタワーズイースト", "url": "https://kokoro-fudousan.github.io/kokoro-lp/p/S-0258.html", "description": "東京都江東区東雲1丁目のWコンフォートタワーズイースト（9,990万円）。間取り2LDK、専有面積78.10㎡、築年月2004年10月。有楽町線「辰巳」駅 徒歩8分／りんかい線「東雲」駅 徒歩11分／有楽町線「豊洲」駅 徒歩18分。写真6枚と間取り図・物件概要を掲載しています。お問い合わせは公式LINEで。", "dateModified": "2026-12-05", "offers": {"@type": "Offer", "price": 99900000, "priceCurrency": "JPY", "seller": {"@type": "RealEstateAgent", "name": "こころ不動産株式会社", "url": "https://kokoro-fudousan.com/"}}, "about": {"@type": "Accommodation", "address": {"@type": "PostalAddress", "addressLocality": "東京都江東区東雲1丁目", "addressCountry": "JP"}}}</script>
+</head>
+<body id="top" class="multi">
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="../index.html"><img src="../img/ef498b4cbeb8.png" alt="こころ不動産"></a>
+    <nav class="gnav">
+      <a class="pcnav " href="../index.html">トップ</a>
+      <a class="pcnav " href="../mansion.html">マンション</a>
+      <a class="pcnav " href="../house.html">一戸建て</a>
+      <a class="pcnav " href="../pet.html">ペット可</a>
+      <a class="pcnav " href="../shueki.html">収益物件</a>
+      <a class="pcnav " href="../tochi.html">土地</a>
+      <a class="hplink" href="https://kokoro-fudousan.com/" target="_blank" rel="noopener">こころ不動産HP</a>
+      <span class="hd-badge">仲介手数料 約半額</span>
+    </nav>
+  </div>
+</header>
+
+
+
+<!--PAGE_START--><div class="pg">
+<div class="crumb"><div class="wrap"><a href="../index.html">トップ</a> ＞ <a href="../mansion.html">マンション</a> ＞ Wコンフォートタワーズイースト</div></div>
+<section class="list"><div class="wrap">
+<h1 style="font-size:22px;line-height:1.5;margin:18px 0 6px;">Wコンフォートタワーズイースト</h1>
+<div class="upd">掲載価格は税込（総額）表示です。　情報更新日：2026-12-05</div>
+<div class="grid3" style="display:block;max-width:760px;margin:0 auto;"><article class="card" data-kind="" data-yld="0" data-area="江東区" data-rooms="2" data-age="22" data-price="9990" data-walk="8" data-pet="0" data-text="wコンフォートタワーズイースト 東京都江東区東雲1丁目 中古マンション 有楽町線「辰巳」駅 徒歩8分/りんかい線「東雲」駅 徒歩11分/有楽町線「豊洲」駅 徒歩18分 2ldk 2ldk 駅徒歩8分 江東区">
+    <div class="gallery"><div class="strip"><img src="../img/651a18d09ae3.webp" alt="Wコンフォートタワーズイースト 写真1" loading="lazy"><img src="../img/a9b031747124.webp" alt="Wコンフォートタワーズイースト 写真2" loading="lazy"><img src="../img/874a97f77bb5.webp" alt="Wコンフォートタワーズイースト 写真3" loading="lazy"><img src="../img/d1c317291633.webp" alt="Wコンフォートタワーズイースト 写真4" loading="lazy"><img src="../img/e7fac7432613.webp" alt="Wコンフォートタワーズイースト 写真5" loading="lazy"><img src="../img/5acc20a8beb9.webp" alt="Wコンフォートタワーズイースト 写真6" loading="lazy"></div><span class="type">中古マンション</span><span class="halfbadge">手数料 約半額</span><button class="nav prev" aria-label="前の写真">‹</button><button class="nav next" aria-label="次の写真">›</button><span class="count">全6枚・横にスワイプ</span></div>
+    <div class="body">
+      <div class="name">Wコンフォートタワーズイースト</div>
+      <div class="loc">東京都江東区東雲1丁目</div>
+      <div class="price"><b>9,990<small>万円</small></b></div>
+      <div class="fee">
+        <div class="save"><span class="l1">上限額とくらべて仲介手数料が</span><b>約164.9万円</b><span class="l2">おさえられます</span></div>
+        <div class="row"><span>法定の上限額</span><span>約336.3万円</span></div>
+        <div class="row big"><span>こころ不動産なら</span><span>約171.4万円</span></div>
+        <div class="sm"><span class="nb">※税込。売買価格×1.5%＋6万円＋消費税で</span><span class="nb">計算しています。</span><span class="nb">法令で定める上限額</span><span class="nb">（売買価格×3%＋6万円＋消費税）</span><span class="nb">との差額です。</span><span class="nb">税込価格をもとにした目安で、</span><span class="nb">実際は税抜価格で計算するため</span><span class="nb">金額が少し変わります。</span><span class="nb">実際の手数料は会社によって異なります。</span></div>
+      </div>
+      <div class="chips"><span>2LDK</span><span>駅徒歩8分</span></div>
+
+      <details class="madori"><summary><img src="../img/931454eeccb3.webp" alt="間取り図"><p>間取り図<br>タップで拡大できます</p></summary></details>
+      <details class="spec" open><summary>物件概要を見る</summary><table class="spec"><tr><th>所在地</th><td>東京都江東区東雲1丁目</td></tr><tr><th>交通</th><td>有楽町線「辰巳」駅 徒歩8分／りんかい線「東雲」駅 徒歩11分／有楽町線「豊洲」駅 徒歩18分</td></tr><tr><th>間取り</th><td>2LDK</td></tr><tr><th>専有面積</th><td>78.10㎡</td></tr><tr><th>バルコニー面積</th><td>12.37㎡</td></tr><tr><th>所在階／階建て</th><td>14階／地上54階建て</td></tr><tr><th>築年月</th><td>2004年10月</td></tr><tr><th>構造</th><td>RC造</td></tr><tr><th>総戸数</th><td>1,149戸</td></tr><tr><th>管理費</th><td>14,300円／月</td></tr><tr><th>修繕積立金</th><td>9,303円／月</td></tr><tr><th>管理形態</th><td>全部委託・常駐</td></tr><tr><th>用途地域</th><td>第二種住居地域</td></tr><tr><th>土地権利</th><td>所有権</td></tr><tr><th>現況・引渡し</th><td>空家・相談</td></tr><tr><th>所在階</th><td>14階</td></tr><tr><th>建物階数</th><td>地上54階建・地下2階</td></tr></table></details>
+      <div class="meta">物件番号：S-0258　取引態様：媒介</div><div class="meta">※写真の家具・家電・小物は撮影用のイメージで、販売価格には含まれません</div>
+      <div class="card-cta"><a class="c-line" href="https://line.me/R/ti/p/@920adres" target="_blank" rel="noopener">LINEで問い合わせ</a></div>
+    </div>
+  </article></div>
+<p style="text-align:center;margin:26px 0 0;"><a href="../mansion.html" style="display:inline-block;padding:14px 26px;border:1px solid #5B5445;color:#5B5445;font-weight:bold;text-decoration:none;">マンションの物件一覧へ戻る</a></p>
+</div></section>
+</div><!--PAGE_END-->
+
+<section class="how">
+  <div class="wrap">
+    <div class="sec-ttl"><span class="en">FLOW</span><h2><span class="nb">ご購入までの流れ</span></h2></div>
+    <ol class="steps">
+      <li class="step"><span class="no">STEP<b>1</b></span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><b class="st"><span class="nb">LINEで</span><span class="nb">お問い合わせ</span></b><span class="sd">物件名と価格を送るだけでOKです。</span></li>
+      <li class="step"><span class="no">STEP<b>2</b></span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><b class="st">内見</b><span class="sd">ご都合のいい日にご案内します。</span></li>
+      <li class="step"><span class="no">STEP<b>3</b></span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><b class="st"><span class="nb">資金計画・</span><span class="nb">お申込み</span></b><span class="sd">住宅ローンのご相談もお任せください。</span></li>
+      <li class="step"><span class="no">STEP<b>4</b></span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12h9 M18 12v3 M21 12v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><b class="st"><span class="nb">ご契約・</span><span class="nb">お引渡し</span></b><span class="sd">重要事項のご説明から引渡しまでサポートします。</span></li>
+    </ol>
+    <div class="sec-ttl" style="margin-top:56px;margin-bottom:10px"><span class="en">Q&amp;A</span><h2>よくあるご質問</h2></div>
+    <div class="faq" style="margin-top:0">
+      <details><summary>住宅ローンの相談もできますか？</summary><p>はい、できます。お借入れの目安や返済の計画など、物件探しと一緒にご相談ください。金融機関へのお申込みもお手伝いします。</p></details>
+      <details><summary>内見はいつでもできますか？</summary><p>土日祝日や平日の夕方以降も、できるだけご都合に合わせてご案内します。LINEで希望の日時をお送りください。</p></details>
+      <details><summary>仲介手数料はいくらになりますか？</summary><p>こころ不動産では、売買価格×1.5%＋6万円＋消費税でお手伝いしています。たとえば4,000万円の物件なら約72.6万円（税込）です。お問い合わせいただいた物件ごとに、金額をはっきりお伝えします。</p></details>
+      <details><summary>購入にかかる費用は、どれくらい見ておけばいいですか？</summary><p>物件の価格のほかに、登記費用・住宅ローンの手数料・火災保険・税金などの諸費用がかかります。物件ごとに資金計画を作ってお見せしますので、お気軽にご相談ください。</p></details>
+      <details><summary>載っていない物件も相談できますか？</summary><p>もちろんです。ご希望のエリア・予算を伺って、条件に合う物件をお探しします。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="contact">
+  <span class="en">CONTACT</span>
+  <h2><span class="nb">気になる物件は</span><span class="nb">LINEでお気軽に</span></h2>
+  <p><span class="nb">物件名と価格（例：○○マンション 3,980万円）を</span><span class="nb">送っていただければ、</span><span class="nb">担当からお返事します。</span></p>
+  <a class="btn btn-line btn-big" href="https://line.me/R/ti/p/@920adres" target="_blank" rel="noopener">LINEで友だち追加する</a>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="co"><img src="../img/eb3adfb66ead.png" alt="こころ不動産"></div>
+    <div>こころ不動産株式会社</div>
+    <div><span class="nb">宅地建物取引業 免許番号：</span><span class="nb">千葉県知事（2）第17843号</span></div>
+    <div><span class="nb">〒260-0013 千葉県千葉市中央区中央4丁目12-9</span> <span class="nb">ひまわり中央ビル3A</span></div>
+    <div><span class="nb">TEL：043-301-4399</span>　<span class="nb">お問い合わせは公式LINEで受け付けています</span></div>
+    <div><span class="nb">（公社）全日本不動産協会 会員</span>　<span class="nb">（公社）不動産保証協会 会員</span>　<span class="nb">首都圏不動産公正取引協議会 加盟</span></div>
+    <nav class="fnav"><a href="../index.html">トップ</a><a href="../mansion.html">マンション</a><a href="../house.html">一戸建て</a><a href="../pet.html">ペット可</a><a href="../shueki.html">収益物件</a><a href="../tochi.html">土地</a><a href="https://kokoro-fudousan.com/" target="_blank" rel="noopener">こころ不動産 公式サイト</a><a href="https://kokoro-fudousan.com/company/" target="_blank" rel="noopener">会社概要</a></nav>
+    <div class="note">
+      ※掲載物件の取引態様はすべて「媒介」です。<br>
+      ※こころ不動産の仲介手数料は、売買価格×1.5%＋6万円＋消費税です（上限額は売買価格×3%＋6万円＋消費税）。<br>
+      ※掲載情報は情報更新日時点のものです。掲載物件の販売状況は毎日確認しており、ご成約・販売終了となった物件はすぐに掲載を終了しています。掲載価格は税込（総額）表示です。　情報更新日：2026-12-05　次回更新予定日：2026-12-06<br>
+      ※取引条件の有効期限：次回更新予定日（2026-12-06）まで<br>
+      ※写真・図面と現況が異なる場合は現況を優先します。
+    </div>
+  </div>
+</footer>
+
+
+
+<div class="float-bar g"><a class="fl" href="https://line.me/R/ti/p/@920adres" target="_blank" rel="noopener">LINEで相談</a></div>
+
+
+<script>
+// 写真の「‹ ›」ボタンと枚数表示（JSが動く環境だけ。動かなくてもスワイプで見られる）
+document.documentElement.classList.add("js");
+document.querySelectorAll(".gallery").forEach(g=>{
+  const st=g.querySelector(".strip"), c=g.querySelector(".count"), n=st.children.length;
+  const upd=()=>{ const w=st.clientWidth||1; c.textContent=(Math.round(st.scrollLeft/w)+1)+" / "+n; };
+  if(n>1){ upd(); st.addEventListener("scroll",upd,{passive:true}); window.addEventListener("hashchange",upd);
+    g.querySelector(".prev").onclick=()=>st.scrollBy({left:-st.clientWidth,behavior:"smooth"});
+    g.querySelector(".next").onclick=()=>st.scrollBy({left:st.clientWidth,behavior:"smooth"}); }
+});
+
+// 検索窓：キーワード・エリア・間取り・築年数・価格・駅徒歩・ペットで絞り込む
+document.querySelectorAll(".finder").forEach(f=>{
+  const sec=f.closest(".list"), cards=[...sec.querySelectorAll(".grid3>.card")], none=sec.querySelector(".f-none"), out=f.querySelector(".f-n b");
+  const nz=s=>(s||"").normalize("NFKC").toLowerCase();
+  const ok=(d,c)=>{
+    if(c.area&&d.area!==c.area) return false;
+    const r=+d.rooms; if(c.rooms){const n=+c.rooms; if(n===4?r<4:(n===1?r>1:r!==n)) return false;}
+    if(c.age!==""&&+d.age>+c.age) return false;
+    if(c.max&&+d.price>+c.max) return false;
+    if(c.walk&&+d.walk>+c.walk) return false;
+    if(c.pet&&d.pet!=="1") return false;
+    if(c.kind&&d.kind!==c.kind) return false;
+    if(c.yld&&+d.yld<+c.yld) return false;
+    for(const w of c.words){
+      let m;
+      if(m=w.match(/^(?:駅)?徒歩(\d+)分?(?:以内)?$/)){ if(+d.walk>+m[1]) return false; continue; }
+      if(m=w.match(/^築(\d+)年?(?:以内)?$/)){ if(+d.age>+m[1]) return false; continue; }
+      if(m=w.match(/^(\d{3,5})万円?(?:以下|まで)?$/)){ if(+d.price>+m[1]) return false; continue; }
+      if(w==="新築"){ if(+d.age!==0) return false; continue; }
+      if(w==="ペット"||w==="ペット可"){ if(d.pet!=="1") return false; continue; }
+      if(!d.text.includes(w)&&!d.text.includes(w.replace(/[市区町]$/,""))) return false;
+    }
+    return true;
+  };
+  const run=()=>{
+    const fd=new FormData(f), c={area:fd.get("area")||"",rooms:fd.get("rooms")||"",age:fd.get("age")??"",max:fd.get("max")||"",walk:fd.get("walk")||"",pet:!!fd.get("pet"),kind:fd.get("kind")||"",yld:fd.get("yld")||"",words:nz(fd.get("q")).split(/[\s,、]+/).filter(Boolean)};
+    let n=0;
+    cards.forEach(card=>{
+      const units=card.classList.contains("grp")?[...card.querySelectorAll(".gp")]:[card];
+      const hit=units.map((u,i)=>ok(u.dataset,c)?i:-1).filter(i=>i>=0);
+      card.classList.toggle("f-hide",!hit.length);
+      if(hit.length&&units.length>1){ const rs=card.querySelectorAll(".gr"); if(!rs[[...rs].findIndex(x=>x.checked)]||!hit.includes([...rs].findIndex(x=>x.checked))) rs[hit[0]].checked=true; }
+      n+=hit.length;
+    });
+    out.textContent=n; none.classList.toggle("on",n===0);
+  };
+  f.addEventListener("input",run); f.addEventListener("change",run);
+  f.addEventListener("reset",()=>setTimeout(run,0));
+  run();
+});
+</script>
+</body>
+</html>
