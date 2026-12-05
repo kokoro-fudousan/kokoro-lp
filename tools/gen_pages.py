@@ -223,6 +223,14 @@ def area_slug(a):
     return "area-" + hashlib.md5(a.encode("utf-8")).hexdigest()[:8]
 
 
+WISH_URL = "https://line.me/R/oaMessage/@920adres/?%E5%B8%8C%E6%9C%9B%E6%9D%A1%E4%BB%B6%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%97%E3%81%9F%E3%81%84"
+WISH = ('<!--WISH--><div class="wish" style="margin:12px 0 18px;padding:16px 18px;border:1px solid #5B5445;background:#fafafa;line-height:1.8;">'
+        '<b style="font-size:17px;">ぴったりの物件が見つからないときは</b><br>'
+        'ご希望のエリア・予算・間取りをLINEで登録しておくと、条件に合いそうな新着が出たときに担当からお知らせします。'
+        '<a href="' + WISH_URL + '" target="_blank" rel="noopener" style="display:block;margin:10px 0 0;padding:12px;text-align:center;background:#06C755;color:#fff;font-weight:bold;text-decoration:none;">希望条件をLINEで登録する</a>'
+        '</div><!--/WISH-->')
+
+
 def make_area_pages(head, header, tail, upd, today):
     import collections
     os.makedirs(os.path.join(ROOT, "a"), exist_ok=True)
@@ -269,7 +277,7 @@ def make_area_pages(head, header, tail, upd, today):
                     + f'<p style="margin:0 0 6px;line-height:1.8;">{html.escape(label)}で販売中の{short}をまとめています。'
                     + f'写真を横にスワイプ、間取り図はタップで拡大できます。各物件の「詳細ページを見る」から物件概要もご覧いただけます。</p>\n'
                     + (upd + "\n" if upd else "")
-                    + '<div class="grid3">' + cards + "</div>\n"
+                    + WISH + '<div class="grid3">' + cards + "</div>\n"
                     + f'<p style="text-align:center;margin:26px 0 0;"><a href="../{fn}" style="display:inline-block;padding:14px 26px;border:1px solid #5B5445;color:#5B5445;font-weight:bold;text-decoration:none;">{short}の物件一覧（すべてのエリア）へ</a></p>\n'
                     + "</div></section>\n</div><!--PAGE_END-->" + tail)
             wr(f"a/{fname}", page)
@@ -286,6 +294,7 @@ def make_area_pages(head, header, tail, upd, today):
             continue
         h = rd(fn)
         h = re.sub(r"<!--AREA_LINKS-->.*?<!--/AREA_LINKS-->", "", h, flags=re.S)
+        h = re.sub(r"<!--WISH-->.*?<!--/WISH-->", "", h, flags=re.S)
         ls = links_by_list.get(fn)
         if ls:
             block = ('<!--AREA_LINKS--><div class="area-links" style="margin:10px 0 16px;line-height:2.1;">'
@@ -295,7 +304,7 @@ def make_area_pages(head, header, tail, upd, today):
             i = h.find('<form class="finder"')
             j = h.find('</form>', i) if i >= 0 else -1
             if j >= 0:
-                h = h[:j + 7] + block + h[j + 7:]
+                h = h[:j + 7] + block + WISH + h[j + 7:]
             else:
                 h = h.replace('<section class="list">', '<section class="list">' + block, 1)
         wr(fn, h)
