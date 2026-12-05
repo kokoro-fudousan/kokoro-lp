@@ -135,7 +135,7 @@ def build():
             ld["offers"].pop("price")
         crumb = (f'<div class="crumb"><div class="wrap"><a href="../index.html">トップ</a> ＞ '
                  f'<a href="../{p["list"]}">{p["label"]}</a> ＞ {html.escape(name)}</div></div>')
-        art2 = relink(art)
+        art2 = relink(re.sub(r"<a class=\"c-detail\"[^>]*>.*?</a>", "", art, flags=re.S))
         art2 = re.sub(r'<details class="spec">', '<details class="spec" open>', art2)
         page = (head
                 + f"<title>{html.escape(title)}</title>\n"
