@@ -10,7 +10,7 @@ import re, os, json, html, glob, datetime
 
 BASE = "https://kokoro-fudousan.github.io/kokoro-lp/"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LISTS = [("house.html", "一戸建て"), ("mansion.html", "マンション"), ("shueki.html", "収益物件"), ("apart.html", "築古アパート・マンション"), ("pet.html", "ペット可")]
+LISTS = [("house.html", "一戸建て"), ("mansion.html", "マンション"), ("shueki.html", "収益物件"), ("pet.html", "ペット可")]
 OUT = os.path.join(ROOT, "p")
 
 
@@ -50,7 +50,7 @@ def spec(art):
 def relink(s):
     """p/ の下に置くので相対パスを1つ上にする"""
     s = re.sub(r'(src|href)="(img/[^"]+)"', r'\1="../\2"', s)
-    s = re.sub(r'href="((?:index|mansion|house|pet|shueki|kodate|apart|tochi)\.html(?:#[^"]*)?)"', r'href="../\1"', s)
+    s = re.sub(r'href="((?:index|mansion|house|pet|shueki|tochi)\.html(?:#[^"]*)?)"', r'href="../\1"', s)
     s = re.sub(r"url\((img/[^)]+)\)", r"url(../\1)", s)
     return s
 
@@ -182,7 +182,7 @@ def build():
     area_urls = make_area_pages(head, header, tail, upd, today)
 
     # サイトマップ
-    urls = [BASE] + [BASE + fn for fn in ["mansion.html", "house.html", "pet.html", "shueki.html", "apart.html", "tochi.html"]
+    urls = [BASE] + [BASE + fn for fn in ["mansion.html", "house.html", "pet.html", "shueki.html", "tochi.html"]
                      if os.path.exists(os.path.join(ROOT, fn))]
     urls += area_urls
     urls += [f"{BASE}p/{s}.html" for s in order]
@@ -312,5 +312,51 @@ def make_area_pages(head, header, tail, upd, today):
     return urls
 
 
+# ---- 一覧・エリア別・物件ページを軽くする（2026-12-13 HP担当追加） ----
+# 画面に入ったときに画像を読み込む（loading="lazy"）。ロゴと最初の2枚だけはすぐ読み込む。
+# 何度実行しても同じ結果になる（すでに付いている属性は足さない）。
+def lighten_html(h):
+    n = [0]
+    def fix(m):
+        tag = m.group(0)
+        if 'alt="こころ不動産"' in tag:
+            return tag
+        n[0] += 1
+        add = ""
+        if n[0] <= 2:
+            # 最初の2枚（1件目の写真）は画面の一番上に出るので、すぐ読み込む
+            tag = tag.replace(' loading="lazy"', "")
+            if "fetchpriority=" not in tag:
+                add += ' fetchpriority="high"'
+        else:
+            tag = tag.replace(' fetchpriority="high"', "")
+            if "loading=" not in tag:
+                add += ' loading="lazy"'
+        if "decoding=" not in tag:
+            add += ' decoding="async"'
+        if not add:
+            return tag
+        return tag[:-1].rstrip("/").rstrip() + add + ">"
+    return re.sub(r"<img\b[^>]*>", fix, h)
+
+
+def lighten_all():
+    files = [os.path.join(ROOT, fn) for fn, _ in LISTS]
+    files += glob.glob(os.path.join(ROOT, "a", "*.html")) + glob.glob(os.path.join(ROOT, "p", "*.html"))
+    changed = 0
+    for f in files:
+        if not os.path.exists(f):
+            continue
+        with open(f, encoding="utf-8") as fp:
+            h = fp.read()
+        h2 = lighten_html(h)
+        if h2 != h:
+            with open(f, "w", encoding="utf-8") as fp:
+                fp.write(h2)
+            changed += 1
+    print(f"画像の読み込みを軽くしたページ {changed}件")
+
+
 if __name__ == "__main__":
     build()
+    lighten_all()
