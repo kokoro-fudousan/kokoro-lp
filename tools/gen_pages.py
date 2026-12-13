@@ -10,7 +10,7 @@ import re, os, json, html, glob, datetime
 
 BASE = "https://kokoro-fudousan.github.io/kokoro-lp/"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LISTS = [("house.html", "一戸建て"), ("mansion.html", "マンション"), ("shueki.html", "収益物件"), ("pet.html", "ペット可")]
+LISTS = [("house.html", "一戸建て"), ("mansion.html", "マンション"), ("shueki.html", "収益物件"), ("apart.html", "築古アパート・マンション"), ("pet.html", "ペット可")]
 OUT = os.path.join(ROOT, "p")
 
 
@@ -50,7 +50,7 @@ def spec(art):
 def relink(s):
     """p/ の下に置くので相対パスを1つ上にする"""
     s = re.sub(r'(src|href)="(img/[^"]+)"', r'\1="../\2"', s)
-    s = re.sub(r'href="((?:index|mansion|house|pet|shueki|tochi)\.html(?:#[^"]*)?)"', r'href="../\1"', s)
+    s = re.sub(r'href="((?:index|mansion|house|pet|shueki|kodate|apart|tochi)\.html(?:#[^"]*)?)"', r'href="../\1"', s)
     s = re.sub(r"url\((img/[^)]+)\)", r"url(../\1)", s)
     return s
 
@@ -182,7 +182,7 @@ def build():
     area_urls = make_area_pages(head, header, tail, upd, today)
 
     # サイトマップ
-    urls = [BASE] + [BASE + fn for fn in ["mansion.html", "house.html", "pet.html", "shueki.html", "tochi.html"]
+    urls = [BASE] + [BASE + fn for fn in ["mansion.html", "house.html", "pet.html", "shueki.html", "apart.html", "tochi.html"]
                      if os.path.exists(os.path.join(ROOT, fn))]
     urls += area_urls
     urls += [f"{BASE}p/{s}.html" for s in order]
