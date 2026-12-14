@@ -50,7 +50,7 @@ def spec(art):
 def relink(s):
     """p/ の下に置くので相対パスを1つ上にする"""
     s = re.sub(r'(src|href)="(img/[^"]+)"', r'\1="../\2"', s)
-    s = re.sub(r'href="((?:index|mansion|house|pet|shueki|tochi)\.html(?:#[^"]*)?)"', r'href="../\1"', s)
+    s = re.sub(r'href="((?:index|mansion|house|pet|shueki[1-4]?|tochi)\.html(?:#[^"]*)?)"', r'href="../\1"', s)
     s = re.sub(r"url\((img/[^)]+)\)", r"url(../\1)", s)
     return s
 
@@ -182,7 +182,7 @@ def build():
     area_urls = make_area_pages(head, header, tail, upd, today)
 
     # サイトマップ
-    urls = [BASE] + [BASE + fn for fn in ["mansion.html", "house.html", "pet.html", "shueki.html", "tochi.html"]
+    urls = [BASE] + [BASE + fn for fn in ["mansion.html", "house.html", "pet.html", "shueki.html", "shueki1.html", "shueki2.html", "shueki3.html", "shueki4.html", "tochi.html"]
                      if os.path.exists(os.path.join(ROOT, fn))]
     urls += area_urls
     urls += [f"{BASE}p/{s}.html" for s in order]
