@@ -201,7 +201,7 @@ SLUG = {"千葉市中央区": "chiba-chuo", "千葉市花見川区": "chiba-hana
         "千葉市若葉区": "chiba-wakaba", "千葉市緑区": "chiba-midori", "千葉市美浜区": "chiba-mihama",
         "船橋市": "funabashi", "市川市": "ichikawa", "習志野市": "narashino", "八千代市": "yachiyo",
         "四街道市": "yotsukaido", "柏市": "kashiwa", "松戸市": "matsudo", "流山市": "nagareyama",
-        "佐倉市": "sakura", "成田市": "narita", "江東区": "tokyo-koto", "江戸川区": "tokyo-edogawa",
+        "佐倉市": "sakura", "成田市": "narita", "浦安市": "urayasu", "江東区": "tokyo-koto", "江戸川区": "tokyo-edogawa",
         "葛飾区": "tokyo-katsushika", "荒川区": "tokyo-arakawa", "足立区": "tokyo-adachi", "港区": "tokyo-minato",
         "品川区": "tokyo-shinagawa", "大田区": "tokyo-ota", "目黒区": "tokyo-meguro", "渋谷区": "tokyo-shibuya",
         "新宿区": "tokyo-shinjuku", "千代田区": "tokyo-chiyoda", "中央区": "tokyo-chuo", "板橋区": "tokyo-itabashi",
