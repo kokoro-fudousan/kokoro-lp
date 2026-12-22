@@ -265,7 +265,15 @@ def make_area_pages(head, header, tail, upd, today):
                 city = label[3:] if label.startswith("東京都") else label
                 title = f"{city}の中古マンション 物件一覧" + (f"（{pref}）" if pref else "") + "｜こころ不動産"
                 h1_label, h1_kind = city, "中古マンション"
-            desc = (f"{label}で販売中の{'中古マンション' if used_only else short}を{n}件ご紹介しています。写真・間取り図・物件概要つき。"
+            if key == "house":
+                # 2026-12-22 一戸建ても検索語に合わせる：新築だけなら「新築一戸建て」、混在は「新築一戸建て・中古一戸建て」
+                has_new = any("新築" in x for x in arts); has_used = any("中古" in x for x in arts)
+                pref = "東京都" if label.startswith("東京都") else ("千葉県" if (a.endswith("市") or a.startswith("千葉市")) else "")
+                city = label[3:] if label.startswith("東京都") else label
+                hk = "新築一戸建て" if (has_new and not has_used) else ("中古一戸建て" if (has_used and not has_new) else "新築一戸建て・中古一戸建て")
+                title = f"{city}の{hk} 物件一覧" + (f"（{pref}）" if pref else "") + "｜こころ不動産"
+                h1_label, h1_kind = city, hk
+            desc = (f"{label}で販売中の{'中古マンション' if used_only else (h1_kind if key == 'house' else short)}を{n}件ご紹介しています。写真・間取り図・物件概要つき。"
                     f"気になる物件は、物件名と価格を公式LINEで送っていただければ担当からお返事します。")
             ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": url,
                   "dateModified": today, "description": desc}
