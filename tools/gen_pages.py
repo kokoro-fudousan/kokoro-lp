@@ -257,7 +257,15 @@ def make_area_pages(head, header, tail, upd, today):
             fname = f"{area_slug(a)}-{key}.html"
             url = f"{BASE}a/{fname}"
             title = f"{label}の{long_} 物件一覧｜こころ不動産"
-            desc = (f"{label}で販売中の{short}を{n}件ご紹介しています。写真・間取り図・物件概要つき。"
+            # 2026-12-22 検索語「○○区 中古マンション」に合わせる：掲載が中古だけの地域は「中古マンション」と書く
+            used_only = key == "mansion" and all(("新築" not in x) and ("中古マンション" in x) for x in arts)
+            h1_label, h1_kind = label, short
+            if used_only:
+                pref = "東京都" if label.startswith("東京都") else ("千葉県" if (a.endswith("市") or a.startswith("千葉市")) else "")
+                city = label[3:] if label.startswith("東京都") else label
+                title = f"{city}の中古マンション 物件一覧" + (f"（{pref}）" if pref else "") + "｜こころ不動産"
+                h1_label, h1_kind = city, "中古マンション"
+            desc = (f"{label}で販売中の{'中古マンション' if used_only else short}を{n}件ご紹介しています。写真・間取り図・物件概要つき。"
                     f"気になる物件は、物件名と価格を公式LINEで送っていただければ担当からお返事します。")
             ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": url,
                   "dateModified": today, "description": desc}
@@ -273,7 +281,7 @@ def make_area_pages(head, header, tail, upd, today):
                     + "</head>\n" + header
                     + '<!--PAGE_START--><div class="pg">\n' + crumb + "\n"
                     + '<section class="list"><div class="wrap">\n'
-                    + f'<h1 style="font-size:24px;line-height:1.5;margin:18px 0 6px;">{html.escape(label)}の{short}（{n}件）</h1>\n'
+                    + f'<h1 style="font-size:24px;line-height:1.5;margin:18px 0 6px;">{html.escape(h1_label)}の{h1_kind}（{n}件）</h1>\n'
                     + f'<p style="margin:0 0 6px;line-height:1.8;">{html.escape(label)}で販売中の{short}をまとめています。'
                     + f'写真を横にスワイプ、間取り図はタップで拡大できます。各物件の「詳細ページを見る」から物件概要もご覧いただけます。</p>\n'
                     + (upd + "\n" if upd else "")
