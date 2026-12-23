@@ -109,6 +109,19 @@ def build():
         kind = name.split(" ")[0] if name else typ
         title = f"{city}の{kind}" + (f" {rooms}" if rooms else "") + f" {price_str}｜こころ不動産"
         bits = [f"{loc}の{kind}（{price_str}）。"]
+        # 収益物件は、投資の検索語（種類・表面利回り）をタイトルと説明に入れる（12/23 HP集客チーム連携）
+        ykey = next((k for k in sp if k.startswith("表面利回り")), "")
+        if ykey:
+            shu = sp.get("種類", "").replace("（賃貸中）", "・賃貸中")
+            mb = re.search(r"（(.+?)）", ykey)
+            basis = mb.group(1) if mb else ""
+            yv = sp.get(ykey, "").split("（")[0].strip()
+            nm = kind if kind != city else ""
+            title = (f"{city}の" + (f"{nm}" + (f"（{shu}）" if shu else "") if nm else shu) + f" 表面利回り{yv}" + (f"（{basis}）" if basis else "")
+                     + f" {price_str}｜こころ不動産")
+            inc = sp.get("年間賃料収入・入居状況", "")
+            bits = [f"{loc}の収益物件、{kind}（{price_str}）。" + (f"{shu}、" if shu else "")
+                    + f"表面利回り{yv}" + (f"（{basis}）" if basis else "") + (f"、年間賃料収入{inc.replace('年額 ', '')}" if inc and "問い合わせ" not in inc else "") + "。"]
         if rooms:
             bits.append(f"間取り{rooms}")
         if area_land:
