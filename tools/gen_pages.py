@@ -286,6 +286,12 @@ def make_area_pages(head, header, tail, upd, today):
                 hk = "新築一戸建て" if (has_new and not has_used) else ("中古一戸建て" if (has_used and not has_new) else "新築一戸建て・中古一戸建て")
                 title = f"{city}の{hk} 物件一覧" + (f"（{pref}）" if pref else "") + "｜こころ不動産"
                 h1_label, h1_kind = city, hk
+            if key == "shueki":
+                # 2026-12-24 収益のエリア別ページも他と同じ「○○区の… 物件一覧（東京都）」の形にそろえる
+                pref = "東京都" if label.startswith("東京都") else ("埼玉県" if label.startswith("埼玉県") else ("千葉県" if (a.endswith("市") or a.startswith("千葉市")) else ""))
+                city = label[3:] if label[:3] in ("東京都", "埼玉県") else label
+                title = f"{city}の収益物件（一棟・区分） 物件一覧" + (f"（{pref}）" if pref else "") + "｜こころ不動産"
+                h1_label = city
             desc = (f"{label}で販売中の{'中古マンション' if used_only else (h1_kind if key == 'house' else short)}を{n}件ご紹介しています。写真・間取り図・物件概要つき。"
                     f"気になる物件は、物件名と価格を公式LINEで送っていただければ担当からお返事します。")
             ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": url,
