@@ -78,6 +78,7 @@ def build():
     head = re.sub(r'<script type="application/ld\+json">.*?</script>', "", head, flags=re.S)
     head = re.sub(r"<title>.*?</title>", "", head, flags=re.S)
     head = re.sub(r'<meta (name="description"|property="og:[^"]+")[^>]*>', "", head)
+    head = re.sub(r'<link rel="canonical"[^>]*>', "", head)  # 12/26 一覧ページの canonical を個別・エリア別ページに持ち込まない
     head = relink(head)
     body_start = tpl_src.find("<body")
     header = tpl_src[body_start: tpl_src.find("<!--PAGE_START-->")]
