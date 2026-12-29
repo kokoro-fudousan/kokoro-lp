@@ -151,6 +151,15 @@ def build():
                  f'<a href="../{p["list"]}">{p["label"]}</a> ＞ {html.escape(name)}</div></div>')
         art2 = relink(re.sub(r"<a class=\"c-detail\"[^>]*>.*?</a>", "", art, flags=re.S))
         art2 = re.sub(r'<details class="spec">', '<details class="spec" open>', art2)
+        # 2026-12-29 価格のすぐ下に「この物件をLINEで問い合わせる」（物件番号を送るだけ）を入れる
+        pline = ('<div class="p-line-box" style="margin:12px 0 4px;text-align:center;">'
+                 '<a class="p-line" href="https://lin.ee/yKYPjeb" target="_blank" rel="noopener" style="display:block;padding:15px 10px;'
+                 'background:#06C755;color:#fff;font-weight:bold;font-size:17px;text-decoration:none;border-radius:6px;">この物件をLINEで問い合わせる</a>'
+                 f'<div style="margin-top:6px;font-size:14px;color:#555;">物件番号（{sno}）を送るだけ</div></div>')
+        if '<div class="chips">' in art2:
+            art2 = art2.replace('<div class="chips">', pline + '<div class="chips">', 1)
+        else:
+            art2 = re.sub(r'(<div class="price">.*?</div>)', lambda m: m.group(1) + pline, art2, count=1, flags=re.S)
         page = (head
                 + f"<title>{html.escape(title)}</title>\n"
                 + f'<meta name="description" content="{html.escape(desc)}">\n'
